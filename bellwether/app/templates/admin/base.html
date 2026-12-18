@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block content %}
+<div class="admin-grid">
+  <nav class="sidenav" aria-label="Administration">
+    <a href="/admin" {% if not resource is defined %}aria-current="page"{% endif %}>Dashboard</a>
+    <span class="group">Content</span>
+    {% for r in ADMIN_RESOURCES %}
+      <a href="/admin/{{ r.key }}" {% if resource is defined and resource.key == r.key %}aria-current="page"{% endif %}>{{ r.title }}</a>
+    {% endfor %}
+  </nav>
+  <section>{% block admin_content %}{% endblock %}</section>
+</div>
+{% endblock %}

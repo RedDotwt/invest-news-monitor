@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Earnings{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Earnings reports</h1>
+  <p>Quarterly results against analyst forecasts. A result counts as a beat or miss when reported EPS differs from the forecast by more than 1%.</p>
+</div>
+
+<div id="notices"></div>
+<div class="toolbar" style="border-radius:6px 6px 0 0">
+  <div class="row-flex">
+    <button class="btn ghost iconbtn" id="prev-week" type="button" aria-label="Previous week">‹</button>
+    <button class="btn ghost" id="this-week" type="button">This week</button>
+    <button class="btn ghost iconbtn" id="next-week" type="button" aria-label="Next week">›</button>
+  </div>
+  <strong id="week-label"></strong>
+  <span class="spacer"></span>
+  <div class="seg" id="result-seg" role="group" aria-label="Result filter">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="beat" aria-pressed="false">Beat</button>
+    <button type="button" data-filter="miss" aria-pressed="false">Miss</button>
+    <button type="button" data-filter="pending" aria-pressed="false">Not reported</button>
+  </div>
+  <input id="search" type="search" placeholder="Ticker or company" aria-label="Search companies">
+</div>
+<div class="ruler" id="ruler" role="group" aria-label="Days of the week"></div>
+<div class="table-wrap" id="table"><div class="empty">Loading earnings…</div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', path='js/earnings.js') }}"></script>{% endblock %}

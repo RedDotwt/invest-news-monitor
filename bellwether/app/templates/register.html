@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<div class="page-head"><h1>Create an account</h1><p>You start on the Free plan and can change it at any time.</p></div>
+<form class="panel form-card" method="post" action="/register">
+  {% if error %}<div class="error-box" role="alert">{{ error }}</div>{% endif %}
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  <div class="field"><label for="full_name">Name</label><input id="full_name" name="full_name" type="text" value="{{ full_name }}" autocomplete="name"></div>
+  <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" value="{{ email }}" required autocomplete="email"></div>
+  <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" minlength="8" required autocomplete="new-password"><span class="help">At least 8 characters.</span></div>
+  <button class="btn" type="submit">Create account</button>
+  <p class="sub" style="margin:16px 0 0">Already registered? <a href="/login">Sign in</a></p>
+</form>
+{% endblock %}

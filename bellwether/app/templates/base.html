@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf }}">
+  <title>{% block title %}{{ app_name }}{% endblock %} · {{ app_name }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/app.css') }}">
+</head>
+<body>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>{{ app_name }}</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/" {% if active == 'calendar' %}aria-current="page"{% endif %}>Economic calendar</a>
+      <a href="/earnings" {% if active == 'earnings' %}aria-current="page"{% endif %}>Earnings</a>
+      <a href="/news" {% if active == 'news' %}aria-current="page"{% endif %}>News</a>
+      <a href="/plans" {% if active == 'plans' %}aria-current="page"{% endif %}>Plans</a>
+    </nav>
+    <div class="account">
+      {% if user %}
+        <span>{{ user.full_name or user.email }} <span class="chip">{{ user.plan.name }}</span></span>
+        {% if user.is_admin %}<a href="/admin">Admin</a>{% endif %}
+        <form method="post" action="/logout">
+          <input type="hidden" name="csrf_token" value="{{ csrf }}">
+          <button class="btn ghost small" type="submit">Sign out</button>
+        </form>
+      {% else %}
+        <a href="/login">Sign in</a>
+        <a class="btn small" href="/register">Create account</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  {% for message in flash_messages %}
+    <div class="flash {{ 'warn' if message.level == 'warn' else '' }}" role="status">{{ message.text }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <p>Data: Nasdaq earnings calendar, Forex Factory weekly calendar feed, Finnhub, and public RSS feeds of CNBC, MarketWatch, BBC, NYT, the Federal Reserve and Nasdaq. Information only, not investment advice.</p>
+  <p>University project - subscriptions are simulated, no payment is processed.</p>
+</footer>
+<script src="{{ url_for('static', path='js/common.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

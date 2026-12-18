@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Economic calendar{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Economic calendar</h1>
+  <p>Releases that move markets. Times are shown in your time zone: <span id="tz">local</span>.</p>
+</div>
+
+<div id="notices"></div>
+<div class="toolbar" style="border-radius:6px 6px 0 0">
+  <div class="row-flex">
+    <button class="btn ghost iconbtn" id="prev-week" type="button" aria-label="Previous week">‹</button>
+    <button class="btn ghost" id="this-week" type="button">This week</button>
+    <button class="btn ghost iconbtn" id="next-week" type="button" aria-label="Next week">›</button>
+  </div>
+  <strong id="week-label"></strong>
+  <span class="spacer"></span>
+  <div class="seg" id="impact-seg" role="group" aria-label="Impact filter">
+    <button type="button" data-min="1" aria-pressed="true">All impact</button>
+    <button type="button" data-min="2" aria-pressed="false">Medium+</button>
+    <button type="button" data-min="3" aria-pressed="false">High</button>
+  </div>
+  <select id="country" aria-label="Country" style="max-width:150px"><option value="">All countries</option></select>
+  <input id="search" type="search" placeholder="Search events" aria-label="Search events" style="width:170px">
+  <a id="export" class="btn ghost" aria-disabled="true">Export CSV</a>
+</div>
+<div class="ruler" id="ruler" role="group" aria-label="Days of the week"></div>
+<div class="table-wrap" id="table"><div class="empty">Loading calendar…</div></div>
+
+<h2 class="section-title">Result alerts</h2>
+<div class="panel" style="padding:6px 18px 14px" id="alerts"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', path='js/calendar.js') }}"></script>{% endblock %}

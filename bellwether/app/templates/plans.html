@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Plans{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Plans</h1>
+  <p>Choose how much history and which tools you need. Billing is simulated in this university project: switching a plan takes effect immediately and nothing is charged.</p>
+</div>
+<div class="error-box" id="plan-error" role="alert" hidden></div>
+<div class="plans">
+  {% for plan in plans %}
+  <section class="plan {{ 'current' if user and user.plan.code == plan.code else '' }}">
+    <div>
+      <h2>{{ plan.name }}</h2>
+      <p class="sub" style="margin:4px 0 0">{{ plan.description }}</p>
+    </div>
+    <div class="price">{% if plan.price_eur == 0 %}Free{% else %}€{{ '%.2f'|format(plan.price_eur) }}<small> / month</small>{% endif %}</div>
+    <ul>
+      <li>{{ plan.history_days }} days of history</li>
+      <li class="{{ '' if plan.all_impacts else 'off' }}">Low-impact events</li>
+      <li class="{{ '' if plan.can_export else 'off' }}">CSV export</li>
+      <li class="{{ '' if plan.has_alerts else 'off' }}">Result alerts</li>
+    </ul>
+    {% if user %}
+      {% if user.plan.code == plan.code %}
+        <button class="btn ghost" disabled>Current plan</button>
+      {% else %}
+        <button class="btn" type="button" data-plan="{{ plan.code }}">Switch to {{ plan.name }}</button>
+      {% endif %}
+    {% else %}
+      <a class="btn" href="/register">Create an account</a>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', path='js/plans.js') }}"></script>{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "admin/base.html" %}
+{% block admin_content %}
+<div class="page-head"><h1>{{ 'Edit' if entity else 'Add' }} · {{ resource.title }}</h1></div>
+<form class="panel form-card wide" method="post" action="/admin/{{ resource.key }}/{{ (entity.id ~ '/edit') if entity else 'new' }}">
+  {% if errors %}<div class="error-box" role="alert">{{ errors._form if errors._form else 'Fix the highlighted fields and save again.' }}</div>{% endif %}
+  <input type="hidden" name="csrf_token" value="{{ csrf }}">
+  {% for f in resource.fields %}
+  <div class="field">
+    {% if f.kind == 'bool' %}
+      <div class="checkrow"><input id="f_{{ f.name }}" name="{{ f.name }}" type="checkbox" {{ 'checked' if values[f.name] in ('True', 'on') or (not entity and f.name == 'is_active') }}><label for="f_{{ f.name }}">{{ f.label }}</label></div>
+    {% else %}
+      <label for="f_{{ f.name }}">{{ f.label }}{% if f.required %} *{% endif %}</label>
+      {% if f.kind == 'textarea' %}
+        <textarea id="f_{{ f.name }}" name="{{ f.name }}">{{ values[f.name] }}</textarea>
+      {% elif f.kind == 'select' %}
+        <select id="f_{{ f.name }}" name="{{ f.name }}" {{ 'required' if f.required }}>
+          <option value="">Choose…</option>
+          {% for option_id, label in options[f.name] %}<option value="{{ option_id }}" {{ 'selected' if values[f.name] == option_id|string }}>{{ label }}</option>{% endfor %}
+        </select>
+      {% elif f.kind == 'choice' %}
+        <select id="f_{{ f.name }}" name="{{ f.name }}" {{ 'required' if f.required }}>
+          {% for value, label in f.choices %}<option value="{{ value }}" {{ 'selected' if values[f.name] == value }}>{{ label }}</option>{% endfor %}
+        </select>
+      {% else %}
+        <input id="f_{{ f.name }}" name="{{ f.name }}" value="{{ values[f.name] }}" {{ 'required' if f.required }}
+          type="{{ 'datetime-local' if f.kind == 'datetime' else 'date' if f.kind == 'date' else 'text' }}"
+          {% if f.kind in ('int', 'float') %}inputmode="decimal"{% endif %}>
+      {% endif %}
+    {% endif %}
+    {% if f.help %}<span class="help">{{ f.help }}</span>{% endif %}
+    {% if errors[f.name] %}<span class="err">{{ errors[f.name] }}</span>{% endif %}
+  </div>
+  {% endfor %}
+  <div class="row-flex"><button class="btn" type="submit">Save</button><a class="btn ghost" href="/admin/{{ resource.key }}">Cancel</a></div>
+</form>
+{% endblock %}

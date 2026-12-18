@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}News{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Market news</h1>
+  <p>Headlines from public financial feeds, refreshed automatically. Each link opens the publisher's own page.</p>
+</div>
+<div class="toolbar" style="border-radius:6px 6px 0 0">
+  <input id="search" type="search" placeholder="Search headlines" aria-label="Search headlines" style="min-width:240px">
+  <select id="source" aria-label="Source"><option value="">All sources</option></select>
+  <span class="spacer"></span>
+  <span class="sub" id="count"></span>
+</div>
+<div class="toolbar" style="border-top:1px solid var(--line-soft)"><div class="chips" id="tags" role="group" aria-label="Topics"></div></div>
+<div class="table-wrap news-list" id="news" style="border-radius:0 0 6px 6px"><div class="empty">Loading news…</div></div>
+<p style="margin-top:16px"><button class="btn ghost" id="more" type="button" hidden>Load more</button></p>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', path='js/news.js') }}"></script>{% endblock %}

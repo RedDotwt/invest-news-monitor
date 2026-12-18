@@ -1,0 +1,46 @@
+{% extends "admin/base.html" %}
+{% block admin_content %}
+<div class="page-head"><h1>Administration</h1><p>Manage the data behind the public pages, and refresh it from the real sources.</p></div>
+
+<div class="panel stats">
+  {% for title, key, active_count, trash_count in counts %}
+  <div class="stat"><b>{{ active_count }}</b><span>{{ title }}</span><br><a href="/admin/{{ key }}">Manage</a>{% if trash_count %} · <a href="/admin/{{ key }}?trash=1">{{ trash_count }} in trash</a>{% endif %}</div>
+  {% endfor %}
+  <div class="stat"><b>{{ users }}</b><span>Registered users</span></div>
+  <div class="stat"><b>{{ cache.hit_rate }}%</b><span>Cache hit rate ({{ cache.hits }} hits, {{ cache.size }} cached)</span></div>
+</div>
+
+<h2 class="section-title">Synchronise real data</h2>
+<div class="panel" style="padding:16px 18px">
+  <form method="post" class="row-flex" action="/admin/sync/all" style="margin-bottom:14px">
+    <input type="hidden" name="csrf_token" value="{{ csrf }}">
+    <button class="btn" type="submit">Sync everything now</button>
+    <button class="btn ghost" type="submit" formaction="/admin/sync/news">News only</button>
+    <button class="btn ghost" type="submit" formaction="/admin/sync/economic">Economic calendar only</button>
+    <button class="btn ghost" type="submit" formaction="/admin/sync/earnings">Earnings only</button>
+  </form>
+  <table class="data" style="min-width:0">
+    <thead><tr><th>Data set</th><th>Last synchronisation (UTC)</th></tr></thead>
+    <tbody>
+    {% for name, entry in last_syncs.items() %}
+      <tr><td>{{ name }}</td><td>{{ entry.created_at.strftime('%Y-%m-%d %H:%M') if entry else 'Never' }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="sub" style="margin:12px 0 0">Actual EPS and revenue need a free Finnhub key: {{ 'configured.' if finnhub else 'not set (see .env.example).' }}</p>
+</div>
+
+<h2 class="section-title">Recent activity</h2>
+<div class="table-wrap" style="border-radius:6px">
+  <table class="data" style="min-width:0">
+    <thead><tr><th>When (UTC)</th><th>Event</th><th>Details</th></tr></thead>
+    <tbody>
+    {% for row in recent %}
+      <tr class="row"><td class="time">{{ row.created_at.strftime('%m-%d %H:%M') }}</td><td>{{ row.event_type }}</td><td>{{ row.message }}</td></tr>
+    {% else %}
+      <tr><td colspan="3"><div class="empty">Nothing has happened yet. Run a synchronisation above.</div></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
